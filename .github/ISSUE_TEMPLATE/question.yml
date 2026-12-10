@@ -1,0 +1,52 @@
+name: Вопрос по настройке
+description: Что-то не работает или нужна помощь с настройкой прокси/доступа
+title: "[Вопрос] "
+labels: ["question"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Что хотите настроить
+      description: Опишите задачу своими словами — какой доступ нужен и для чего
+      placeholder: Нужен доступ к OpenRouter и ChatGPT для работы…
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Операционная система
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS
+        - Linux
+        - Другая
+    validations:
+      required: true
+  - type: textarea
+    id: have
+    attributes:
+      label: Что уже есть
+      description: Свой VPS, VPN/V2Ray-подписка, установленный v2rayN — или ничего пока нет?
+      placeholder: Ничего нет, хочу настроить с нуля / Есть VPS в Германии…
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что не работает
+      description: Какой шаг не получается, что видите на экране, текст ошибки (если есть)
+      placeholder: v2rayN показывает пустой список серверов… / Сайты открываются, но ChatGPT пишет «Unable to load site»…
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи и детали (необязательно)
+      description: Выводы команд, скриншоты, IP из ошибки — всё, что поможет разобраться
+      render: shell
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Подтверждение
+      description: Без этого пункта вопрос рассматриваться не будет
+      options:
+        - label: Я использую собственный сервер/подписку и понимаю, что соответствие законам моей страны — моя ответственность
+    validations:
+      required: true

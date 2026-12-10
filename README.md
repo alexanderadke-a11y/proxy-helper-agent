@@ -1,5 +1,7 @@
 # Мастер подключений (Proxy Helper Agent)
 
+[English](./README.en.md) | Русский
+
 Агент-инструкция, которая превращает любого AI-агента с доступом к shell
 (GitHub Copilot, Claude Code, Codex, Cursor, DeepSeek Harness) в помощника по настройке
 личного прокси/VPN на **собственном сервере** пользователя:
@@ -50,3 +52,7 @@
 ## Лицензия
 
 [MIT](./LICENSE)
+
+---
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
