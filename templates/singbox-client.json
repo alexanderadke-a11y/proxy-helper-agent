@@ -1,0 +1,32 @@
+{
+  "log": { "level": "warn" },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "127.0.0.1",
+      "listen_port": 10809
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "hysteria2",
+      "tag": "proxy",
+      "server": "SERVER_IP",
+      "server_port": 443,
+      "password": "HYSTERIA2_PASSWORD",
+      "obfs": { "type": "salamander", "password": "HYSTERIA2_PASSWORD" },
+      "tls": { "enabled": true, "server_name": "SERVER_IP", "insecure": true }
+    },
+    { "type": "direct", "tag": "direct" }
+  ],
+  "route": {
+    "rules": [
+      {
+        "domain_suffix": ["yandex.ru", "ya.ru", "mail.ru", "vk.com", "ok.ru", "gosuslugi.ru"],
+        "outbound": "direct"
+      },
+      { "outbound": "proxy" }
+    ]
+  }
+}

@@ -15,7 +15,19 @@ personal proxy/VPN on the user's **own server**:
 | [`AGENTS.md`](./AGENTS.md) | GitHub Copilot, Codex, Cursor and other AGENTS.md-aware agents |
 | [`CLAUDE.md`](./CLAUDE.md) | Claude Code (just references AGENTS.md) |
 | [`dsh-preset/`](./dsh-preset) | DeepSeek Harness: installable «Connection Master» preset bundle |
-| [`templates/`](./templates) | Script templates: Xray server setup, self-restarting SSH tunnel, hidden autostart (VBS) |
+| [`templates/`](./templates) | Script templates: Xray Reality, **sing-box + Hysteria2 (UDP)**, SSH tunnel, self-restarting client, hidden autostart |
+
+## Architecture (two channels against DPI)
+
+```
+app ──► local client (10809) ──┬──► Hysteria2 / UDP 443  (DPI-resistant, primary)
+                               ├──► Reality / TCP 443    (classic, blocked first)
+                               └──► Reality / TCP 8443+  (non-standard ports burn within minutes)
+```
+
+Field-tested in Russia (Dec 2026): port 443 is blocked first; fresh TCP ports live for minutes;
+**UDP/Hysteria2 survives longest**. The server runs both protocols and the client switches between them.
+Details and diagnostics — in [`AGENTS.md`](./AGENTS.md).
 
 ## How to use
 
